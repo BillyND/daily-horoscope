@@ -1,0 +1,45 @@
+Daily Horoscope App - Setup Instructions
+==========================================
+
+1. Install Dependencies
+   npm install
+
+2. Environment Variables
+   Create a .env file in the root directory with:
+   
+   MONGODB_URI=mongodb://localhost:27017/daily-horoscope
+   GOOGLE_CLIENT_ID=your-google-client-id
+   GOOGLE_CLIENT_SECRET=your-google-client-secret
+   GOOGLE_REDIRECT_URI=http://localhost:5173/api/auth/google
+   OPENWEATHER_API_KEY=your-openweather-api-key
+   SESSION_SECRET=your-session-secret-here
+
+3. MongoDB Setup
+   - Make sure MongoDB is running locally or update MONGODB_URI
+   - The app will auto-create collections on first run
+
+4. Google OAuth Setup
+   - Go to Google Cloud Console
+   - Create OAuth 2.0 credentials
+   - Add authorized redirect URI: http://localhost:5173/api/auth/google
+   - Copy Client ID and Secret to .env
+
+5. OpenWeather API
+   - Sign up at openweathermap.org
+   - Get your API key
+   - Add to .env
+
+6. Run Development Server
+   npm run dev
+
+7. Access the App
+   - Open http://localhost:5173
+   - Login with Google OAuth
+   - Complete your profile
+   - View your daily horoscope
+
+Notes:
+- All astrology calculations use NPM libraries
+- Horoscope data is cached in MongoDB
+- Admin panel available at /admin (add authentication as needed)
+
